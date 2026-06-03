@@ -1,0 +1,11 @@
+{
+  "name": "ui-designer",
+  "resources": [
+    { "name": "componentLibrary", "type": "json" }
+  ],
+  "capabilities": [
+    { "name": "generateComponent" },
+    { "name": "applyTheme" },
+    { "name": "exportCode" }
+  ]
+}

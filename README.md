@@ -1,46 +1,259 @@
-# Getting Started with Create React App
+# MCP UI Design Server
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A comprehensive Model Context Protocol (MCP) server for generating UI components across multiple frameworks and design systems.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+- **Multi-Framework Support**: React, Vue.js, HTML/CSS, Tailwind CSS, Material-UI, Ant Design, Chakra UI
+- **Theme System**: Light, Dark, Colorful, Minimal, Corporate, Creative themes
+- **Responsive Design**: Mobile-first responsive components
+- **Accessibility**: WCAG compliant components with proper ARIA attributes
+- **TypeScript Support**: Full TypeScript integration with type definitions
+- **Component Library**: Pre-built templates for common UI patterns
+- **RESTful API**: Easy integration with any frontend framework
 
-### `npm start`
+## 📦 Installation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```bash
+npm install
+```
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 🛠️ Development
 
-### `npm test`
+```bash
+# Start the MCP server
+npm run server
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+# Start both server and React app
+npm run dev
 
-### `npm run build`
+# Build for production
+npm run build
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🎯 API Endpoints
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Generate Component
+```http
+POST /mcp/generateComponent
+Content-Type: application/json
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+{
+  "component": "Button",
+  "framework": "react",
+  "theme": "light",
+  "props": {
+    "variant": "primary",
+    "size": "medium"
+  },
+  "styling": "default",
+  "responsive": true,
+  "accessibility": true
+}
+```
 
-### `npm run eject`
+### Available Frameworks
+```http
+GET /mcp/frameworks
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Available Themes
+```http
+GET /mcp/themes
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Component Templates
+```http
+GET /mcp/templates
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### List Generated Components
+```http
+GET /mcp/components
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+### Delete Component
+```http
+DELETE /mcp/components/:fileName
+```
 
-## Learn More
+## 🎨 Supported Frameworks
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Framework | Description | Dependencies |
+|-----------|-------------|--------------|
+| **React** | Modern React components with TypeScript | `react`, `react-dom` |
+| **Vue.js** | Vue 3 components with Composition API | `vue` |
+| **HTML/CSS** | Pure HTML with modern CSS | None |
+| **Tailwind CSS** | React components with Tailwind CSS | `react`, `react-dom`, `tailwindcss` |
+| **Material-UI** | Google Material Design components | `@mui/material`, `@emotion/react`, `@emotion/styled` |
+| **Ant Design** | Enterprise-class UI design language | `antd` |
+| **Chakra UI** | Simple, modular and accessible components | `@chakra-ui/react`, `@emotion/react`, `@emotion/styled`, `framer-motion` |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🎨 Theme System
+
+### Available Themes
+
+- **Light**: Clean and bright design
+- **Dark**: Modern dark mode design  
+- **Colorful**: Vibrant and colorful design
+- **Minimal**: Clean and minimal design
+- **Corporate**: Professional business design
+- **Creative**: Artistic and creative design
+
+## 📱 Component Templates
+
+- **Button**: Interactive button component
+- **Card**: Content container with header and body
+- **Form**: Input form with validation
+- **Modal**: Overlay dialog component
+- **Navbar**: Top navigation component
+- **Sidebar**: Side navigation component
+- **Table**: Data table with sorting and filtering
+- **Dashboard**: Complete dashboard layout
+- **Landing**: Marketing landing page
+- **Profile**: User profile page
+
+## 🔧 Configuration
+
+### Environment Variables
+
+```bash
+PORT=3000                    # Server port
+NODE_ENV=development         # Environment
+```
+
+### MCP Configuration
+
+The server is configured via `mcp.json`:
+
+```json
+{
+  "name": "ui-designer",
+  "resources": [
+    { "name": "componentLibrary", "type": "json" }
+  ],
+  "capabilities": [
+    { "name": "generateComponent" },
+    { "name": "applyTheme" },
+    { "name": "exportCode" }
+  ]
+}
+```
+
+## 📁 Project Structure
+
+```
+src/
+├── server.ts              # Main server file
+├── routes.ts              # API routes
+├── generators/            # Framework-specific generators
+│   ├── reactGen.ts       # React component generator
+│   ├── vueGen.ts         # Vue component generator
+│   ├── htmlGen.ts        # HTML/CSS generator
+│   ├── tailwindGen.ts    # Tailwind CSS generator
+│   ├── materialUIGen.ts  # Material-UI generator
+│   ├── antdGen.ts        # Ant Design generator
+│   └── chakraGen.ts      # Chakra UI generator
+└── generated/            # Generated components (auto-created)
+```
+
+## 🚀 Usage Examples
+
+### Generate a React Button
+
+```bash
+curl -X POST http://localhost:3000/mcp/generateComponent \
+  -H "Content-Type: application/json" \
+  -d '{
+    "component": "Button",
+    "framework": "react",
+    "theme": "light",
+    "props": {
+      "variant": "primary",
+      "size": "medium"
+    }
+  }'
+```
+
+### Generate a Material-UI Card
+
+```bash
+curl -X POST http://localhost:3000/mcp/generateComponent \
+  -H "Content-Type: application/json" \
+  -d '{
+    "component": "Card",
+    "framework": "material-ui",
+    "theme": "dark",
+    "props": {
+      "elevation": 3,
+      "variant": "outlined"
+    }
+  }'
+```
+
+### Generate a Tailwind CSS Form
+
+```bash
+curl -X POST http://localhost:3000/mcp/generateComponent \
+  -H "Content-Type: application/json" \
+  -d '{
+    "component": "Form",
+    "framework": "tailwind",
+    "theme": "colorful",
+    "props": {
+      "fields": ["name", "email", "message"],
+      "validation": true
+    }
+  }'
+```
+
+## 🔍 Health Check
+
+```bash
+curl http://localhost:3000/health
+```
+
+## 📝 Response Format
+
+```json
+{
+  "success": true,
+  "componentId": "uuid-here",
+  "fileName": "Button12345678.tsx",
+  "code": "// Generated component code...",
+  "framework": "react",
+  "dependencies": ["react", "react-dom"],
+  "downloadUrl": "/generated/Button12345678.tsx",
+  "metadata": {
+    "generatedAt": "2024-01-01T00:00:00.000Z",
+    "componentName": "Button",
+    "theme": "light",
+    "styling": "default",
+    "responsive": true,
+    "accessibility": true
+  }
+}
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## �� License
+
+MIT License - see LICENSE file for details
+
+## 🆘 Support
+
+For support and questions:
+- Create an issue on GitHub
+- Check the documentation
+- Review the API examples
+
+---
+
+**Built with ❤️ for the developer community**
